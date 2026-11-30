@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "endstone-territory"
+version = "1.0.0"
+description = "Захват територій 10x10: таймер, бос-бар і ресурс на баланс"
+requires-python = ">=3.10"
+dependencies = ["endstone>=0.11.0"]
+
+[project.entry-points.endstone]
+territory = "endstone_territory:TerritoryPlugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/endstone_territory"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/endstone_territory/lang.json" = "endstone_territory/lang.json"

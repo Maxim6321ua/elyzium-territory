@@ -1,0 +1,78 @@
+# Захват територій
+
+size = 10
+capture_seconds = 120
+income_seconds = 30
+income_min = 1
+income_max = 3
+# Шанс на 100. Решта після заліза, золота й діамантів — порожній кидок.
+iron_chance = 50
+gold_chance = 30
+diamond_chance = 10
+notify_cooldown = 10
+# Скільки точок може тримати один гравець (заводи не рахуються). 0 — без обмеження.
+max_owned = 2
+particle = "minecraft:villager_happy"
+particle_interval = 2
+particle_radius = 48
+factory_size = 20
+factory_capture_seconds = 240
+factory_iron = 3
+factory_gold = 2
+factory_diamond = 1
+# Секунди між дропом, поки власник стоїть на заводі.
+factory_iron_seconds = 30
+factory_gold_seconds = 45
+factory_diamond_seconds = 60
+npc_type = "minecraft:npc"
+
+# Підсилювач заводу: власник ламає блок booster_hits разів (блок лишається),
+# і наступні booster_drops скидань дають xbooster_multiplier. Ставить адмін: /territory booster
+booster_block = "minecraft:crying_obsidian"
+booster_hits = 3
+booster_multiplier = 3
+booster_drops = 2
+
+# Мітки на панелі локатора (смужка над хотбаром). Малює їх пак elysium_waypoints,
+# плагін щохвилини надсилає йому список. Заводи й точки беруться з бази самі,
+# тут лише кольори, форми і місця, яких немає в базі (спавн, шахта).
+# Гравці з панелі прибрані правилом світу: gamerule playerWaypoints off.
+[waypoints]
+enabled = true
+# Які мітки не показувати: diamond, iron, gold, point (точки захоплення), spawn, mine.
+hide = ["point"]
+
+[waypoints.colors]
+diamond = "#33E6D9"  # алмазний завод — бірюзовий
+iron = "#FFFFFF"     # залізний — білий
+gold = "#FFD21A"     # золотий — жовтий
+point = "#FF8C1A"    # точки захоплення — помаранчеві
+spawn = "#FFFFFF"    # спавн — іконка будиночка вже кольорова, тож без відтінку
+mine = "#FFFFFF"     # шахта — іконка кирки вже кольорова, тож без відтінку
+
+# Форми: minecraft:circle, minecraft:square, minecraft:small_square, minecraft:small_star.
+# Пак меню (elysium_menu_ui 1.0.23+) малює їх своїми іконками: square (7x7) — завод, circle (7x7) — кирка (шахта),
+# small_square (5x5) — будиночок (спавн), small_star (3x3) — прапорець (точка). Гра малює кожну форму свого
+# фіксованого розміру, тож найбільші — square і circle. Колір фарбує білі частини іконки.
+[waypoints.textures]
+diamond = "minecraft:square"
+iron = "minecraft:square"
+gold = "minecraft:square"
+point = "minecraft:small_star"
+spawn = "minecraft:small_square"
+mine = "minecraft:circle"
+
+[[waypoints.places]]
+kind = "spawn"
+x = -135.5
+y = 76
+z = -97.5
+
+[[waypoints.places]]
+kind = "mine"
+x = -76.5
+y = 75
+z = 103.7
+
+[database]
+file = "territory.db"
