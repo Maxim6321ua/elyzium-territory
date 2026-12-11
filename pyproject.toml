@@ -7,6 +7,9 @@ name = "endstone-territory"
 version = "1.0.0"
 description = "Захват територій 10x10: таймер, бос-бар і ресурс на баланс"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Maxim6321ua (Timoxa Craft Studio)" }]
 dependencies = ["endstone>=0.11.0"]
 
 [project.entry-points.endstone]
